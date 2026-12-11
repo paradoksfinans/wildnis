@@ -37,6 +37,8 @@ Der Quellcode liegt modular in `src/`:
 | `src/js/07_game.js` | Spiellogik, Tick, Nacht, Tod |
 | `src/js/08_combat.js` | Rundenkampf und Kampf-Rendering, Enden |
 | `src/js/09_main.js` | Start, Steuerung, Teilen, Spielschleifen |
+| `src/js/10_social_reward_sdk.js` | Social Reward Game SDK (unverändert aus `paradoksfinans/social-reward`) |
+| `src/js/11_social_reward.js` | Anbindung an die Social-Reward-App: SRC-Belohnungen, Rangliste |
 
 `assets/` enthält die Pixel-Art (Held, Wolf, Wald-Hintergrund, Unterschlupf-Stufen).
 
