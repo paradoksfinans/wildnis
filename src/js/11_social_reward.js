@@ -6,6 +6,8 @@
 // Die Datei hängt sich an victory, gainXP, unlockAch und ending, ohne sie zu verändern.
 (function () {
   if (typeof SocialReward === 'undefined') return;
+  // Only accept the Social Reward host app (web, iOS, Android); the local dev host only when the game itself runs locally.
+  const HOST_ORIGINS = ['https://play.socialrewardcoin.com', 'capacitor://localhost', 'https://localhost'].concat(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ['http://localhost:5173'] : []);
   let sr = null;
   const on = () => !!(sr && sr.connected);
   // eigene ID pro Durchgang, damit dieselbe Meldung (Neuladen, Netzfehler) nur einmal zählt
@@ -60,7 +62,7 @@
     return r;
   };
 
-  SocialReward.init({ timeout: 3000 }).then(c => {
+  SocialReward.init({ timeout: 3000, hostOrigins: HOST_ORIGINS }).then(c => {
     sr = c;
     if (!on()) return;
     document.documentElement.classList.add('in-platform');
